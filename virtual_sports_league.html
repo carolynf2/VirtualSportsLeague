@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Sports League</title>
+    <link rel="stylesheet" href="league_styles.css">
+</head>
+<body>
+    <div class="league-container">
+        <!-- Navigation Header -->
+        <header class="league-header">
+            <div class="logo-section">
+                <div class="league-logo">⚽</div>
+                <h1>Virtual Sports League</h1>
+                <div class="tagline">Your Workouts Power Victory</div>
+            </div>
+            
+            <nav class="main-nav">
+                <button class="nav-btn active" data-view="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-btn" data-view="workout">
+                    <span class="nav-icon">💪</span>
+                    <span>Log Workout</span>
+                </button>
+                <button class="nav-btn" data-view="team">
+                    <span class="nav-icon">👥</span>
+                    <span>Team Manager</span>
+                </button>
+                <button class="nav-btn" data-view="league">
+                    <span class="nav-icon">🏆</span>
+                    <span>League</span>
+                </button>
+            </nav>
+            
+            <div class="user-stats">
+                <div class="stat-card">
+                    <span class="stat-label">Level</span>
+                    <span class="stat-value" id="user-level">1</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Currency</span>
+                    <span class="stat-value" id="user-currency">$1000</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Streak</span>
+                    <span class="stat-value" id="workout-streak">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Dashboard View -->
+            <section class="view-panel active" id="dashboard-view">
+                <div class="dashboard-grid">
+                    
+                    <!-- Team Overview -->
+                    <div class="dashboard-card team-overview">
+                        <h2>🏆 Team Performance</h2>
+                        <div class="team-summary">
+                            <div class="team-info">
+                                <h3 id="team-name">Fitness Warriors</h3>
+                                <div class="team-record">
+                                    <span>W: <span id="team-wins">0</span></span>
+                                    <span>L: <span id="team-losses">0</span></span>
+                                    <span>Pts: <span id="team-points">0</span></span>
+                                </div>
+                            </div>
+                            <div class="team-power">
+                                <div class="power-meter">
+                                    <div class="power-fill" id="team-power-fill"></div>
+                                </div>
+                                <span id="team-power-value">65</span>
+                            </div>
+                        </div>
+                        
+                        <div class="roster-preview">
+                            <h4>Starting Lineup</h4>
+                            <div class="lineup-grid" id="lineup-preview">
+                                <!-- Lineup will be populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Workouts -->
+                    <div class="dashboard-card workout-history">
+                        <h2>📈 Workout Impact</h2>
+                        <div class="workout-summary">
+                            <div class="workout-stats">
+                                <div class="workout-stat">
+                                    <span>Total Workouts</span>
+                                    <span id="total-workouts">0</span>
+                                </div>
+                                <div class="workout-stat">
+                                    <span>This Week</span>
+                                    <span id="weekly-workouts">0</span>
+                                </div>
+                                <div class="workout-stat">
+                                    <span>Team Boost</span>
+                                    <span id="team-boost">+0%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="recent-workouts">
+                            <h4>Recent Activities</h4>
+                            <div class="workout-list" id="recent-workout-list">
+                                <div class="empty-state">No workouts logged yet. Start training to boost your team!</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upcoming Matches -->
+                    <div class="dashboard-card upcoming-matches">
+                        <h2>⚡ Next Matches</h2>
+                        <div class="match-list" id="upcoming-match-list">
+                            <!-- Matches will be populated by JS -->
+                        </div>
+                        <button class="simulate-btn" id="simulate-week">Simulate Week</button>
+                    </div>
+
+                    <!-- League Standings -->
+                    <div class="dashboard-card league-standings">
+                        <h2>📋 League Standings</h2>
+                        <div class="standings-table">
+                            <div class="standings-header">
+                                <span>Team</span>
+                                <span>W</span>
+                                <span>L</span>
+                                <span>Pts</span>
+                            </div>
+                            <div class="standings-list" id="standings-list">
+                                <!-- Standings will be populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Workout Logger View -->
+            <section class="view-panel" id="workout-view">
+                <div class="workout-logger">
+                    <h2>💪 Log Your Workout</h2>
+                    
+                    <div class="workout-form">
+                        <div class="form-section">
+                            <h3>Workout Details</h3>
+                            
+                            <div class="form-group">
+                                <label for="workout-type">Workout Type</label>
+                                <select id="workout-type">
+                                    <option value="Cardio">Cardio Training</option>
+                                    <option value="Strength">Strength Training</option>
+                                    <option value="Flexibility">Flexibility & Mobility</option>
+                                    <option value="Sports">Sports-Specific</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="workout-subtype">Specific Activity</label>
+                                <select id="workout-subtype">
+                                    <option value="Running">Running</option>
+                                    <option value="Cycling">Cycling</option>
+                                    <option value="Swimming">Swimming</option>
+                                    <option value="HIIT">HIIT</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="workout-duration">Duration (minutes)</label>
+                                    <input type="number" id="workout-duration" min="5" max="300" value="30">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="workout-intensity">Intensity</label>
+                                    <select id="workout-intensity">
+                                        <option value="1">1 - Very Light</option>
+                                        <option value="2">2 - Light</option>
+                                        <option value="3" selected>3 - Moderate</option>
+                                        <option value="4">4 - Hard</option>
+                                        <option value="5">5 - Maximum</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <button class="submit-workout-btn" id="submit-workout">Log Workout & Boost Team</button>
+                        </div>
+                        
+                        <div class="impact-preview">
+                            <h3>🎯 Expected Team Impact</h3>
+                            <div class="impact-stats" id="impact-preview">
+                                <div class="impact-stat">
+                                    <span class="impact-icon">⚡</span>
+                                    <span>Speed: <span id="preview-speed">+0</span></span>
+                                </div>
+                                <div class="impact-stat">
+                                    <span class="impact-icon">💪</span>
+                                    <span>Strength: <span id="preview-strength">+0</span></span>
+                                </div>
+                                <div class="impact-stat">
+                                    <span class="impact-icon">🏃</span>
+                                    <span>Endurance: <span id="preview-endurance">+0</span></span>
+                                </div>
+                                <div class="impact-stat">
+                                    <span class="impact-icon">🎯</span>
+                                    <span>Skill: <span id="preview-skill">+0</span></span>
+                                </div>
+                            </div>
+                            
+                            <div class="points-preview">
+                                <span>Currency Earned: </span>
+                                <span class="points-value" id="preview-points">$0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Team Manager View -->
+            <section class="view-panel" id="team-view">
+                <div class="team-manager">
+                    <h2>👥 Team Manager</h2>
+                    
+                    <div class="team-tabs">
+                        <button class="team-tab active" data-tab="roster">My Roster</button>
+                        <button class="team-tab" data-tab="market">Player Market</button>
+                        <button class="team-tab" data-tab="formation">Formation</button>
+                    </div>
+                    
+                    <!-- Roster Tab -->
+                    <div class="team-content active" id="roster-content">
+                        <div class="roster-header">
+                            <h3>Current Roster</h3>
+                            <div class="roster-stats">
+                                <span>Players: <span id="roster-count">0/11</span></span>
+                                <span>Salary: <span id="team-salary">$0</span></span>
+                            </div>
+                        </div>
+                        
+                        <div class="roster-grid" id="roster-grid">
+                            <!-- Roster players will be populated by JS -->
+                        </div>
+                    </div>
+                    
+                    <!-- Market Tab -->
+                    <div class="team-content" id="market-content">
+                        <div class="market-header">
+                            <h3>Player Market</h3>
+                            <div class="market-filters">
+                                <select id="position-filter">
+                                    <option value="all">All Positions</option>
+                                    <option value="Forward">Forward</option>
+                                    <option value="Midfielder">Midfielder</option>
+                                    <option value="Defender">Defender</option>
+                                    <option value="Goalkeeper">Goalkeeper</option>
+                                </select>
+                                <select id="price-filter">
+                                    <option value="all">All Prices</option>
+                                    <option value="budget">Under $500</option>
+                                    <option value="mid">$500-$1000</option>
+                                    <option value="premium">$1000+</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="market-grid" id="market-grid">
+                            <!-- Available players will be populated by JS -->
+                        </div>
+                    </div>
+                    
+                    <!-- Formation Tab -->
+                    <div class="team-content" id="formation-content">
+                        <div class="formation-header">
+                            <h3>Team Formation</h3>
+                            <select id="formation-select">
+                                <option value="4-3-3">4-3-3 (Attacking)</option>
+                                <option value="4-4-2">4-4-2 (Balanced)</option>
+                                <option value="3-5-2">3-5-2 (Midfield)</option>
+                                <option value="5-3-2">5-3-2 (Defensive)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="formation-field">
+                            <div class="field-background">
+                                <div class="formation-positions" id="formation-positions">
+                                    <!-- Formation positions will be populated by JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- League View -->
+            <section class="view-panel" id="league-view">
+                <div class="league-manager">
+                    <h2>🏆 League Competition</h2>
+                    
+                    <div class="league-info">
+                        <div class="season-info">
+                            <h3>Season <span id="season-number">1</span> - Week <span id="week-number">1</span></h3>
+                            <div class="league-name">Rookie League</div>
+                        </div>
+                        
+                        <div class="league-stats">
+                            <div class="league-stat">
+                                <span>Your Rank</span>
+                                <span id="user-rank">#8</span>
+                            </div>
+                            <div class="league-stat">
+                                <span>Next Match</span>
+                                <span id="next-opponent">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="league-tabs">
+                        <button class="league-tab active" data-tab="schedule">Schedule</button>
+                        <button class="league-tab" data-tab="results">Results</button>
+                        <button class="league-tab" data-tab="standings">Standings</button>
+                    </div>
+                    
+                    <!-- Schedule Tab -->
+                    <div class="league-content active" id="schedule-content">
+                        <div class="schedule-header">
+                            <h3>This Week's Matches</h3>
+                            <button class="simulate-all-btn" id="simulate-all-matches">Simulate All Matches</button>
+                        </div>
+                        
+                        <div class="schedule-list" id="schedule-list">
+                            <!-- Schedule will be populated by JS -->
+                        </div>
+                    </div>
+                    
+                    <!-- Results Tab -->
+                    <div class="league-content" id="results-content">
+                        <div class="results-header">
+                            <h3>Recent Results</h3>
+                        </div>
+                        
+                        <div class="results-list" id="results-list">
+                            <!-- Results will be populated by JS -->
+                        </div>
+                    </div>
+                    
+                    <!-- Standings Tab -->
+                    <div class="league-content" id="standings-content">
+                        <div class="full-standings-table">
+                            <div class="standings-header">
+                                <span>Pos</span>
+                                <span>Team</span>
+                                <span>W</span>
+                                <span>L</span>
+                                <span>GF</span>
+                                <span>GA</span>
+                                <span>Pts</span>
+                            </div>
+                            <div class="full-standings-list" id="full-standings-list">
+                                <!-- Full standings will be populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Notification System -->
+        <div class="notification-container" id="notification-container">
+            <!-- Notifications will appear here -->
+        </div>
+    </div>
+
+    <script src="league_script.js"></script>
+</body>
+</html>
